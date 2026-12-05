@@ -1,0 +1,27 @@
+{
+  "name": "أشبال الفجر — مسجد أجياد",
+  "short_name": "أشبال الفجر",
+  "description": "تطبيق متابعة تحدي الـ ٤٠ يوماً لصلاة الفجر — مسجد أجياد",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f4c36",
+  "theme_color": "#0f4c36",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
