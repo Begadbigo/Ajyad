@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f4c36" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="أشبال الفجر" />
+  <title>أشبال الفجر — مسجد أجياد</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --primary: #0f4c36;
+      --primary-light: #166549;
+      --primary-soft: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --gold: #eab308;
+      --gold-dark: #ca8a04;
+      --wa-green: #25d366;
+      --bg: #f3f5f4;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 96px;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(160deg, #0b3b2a 0%, #135a41 100%);
+      color: #fff;
+      padding: 18px 16px 22px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 6px 20px rgba(15, 76, 54, 0.22);
+      position: relative;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .title-area h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .title-area p {
+      font-size: 0.84rem;
+      color: #d1fae5;
+      margin-top: 2px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .date-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(0, 0, 0, 0.22);
+      color: #ecfdf5;
+      font-size: 0.78rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .offline-badge {
+      display: none;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    body.is-offline .offline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stats-bar {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stats-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sun-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(250, 204, 21, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+
+    .stats-text span {
+      display: block;
+      font-size: 0.78rem;
+      color: #d1fae5;
+    }
+
+    .stats-text strong {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .whatsapp-btn {
+      background: var(--gold);
+      color: #1f2937;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .whatsapp-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Container */
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px 14px 0;
+    }
+
+    /* Install Banner */
+    .install-banner {
+      display: none;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .install-banner.show {
+      display: flex;
+    }
+
+    .install-banner p {
+      font-size: 0.84rem;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .install-now-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Demo Banner */
+    .demo-banner {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .demo-banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .demo-banner p {
+      font-size: 0.82rem;
+      color: #78350f;
+      font-weight: 600;
+    }
+
+    .close-demo {
+      background: none;
+      border: none;
+      color: #92400e;
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .clear-demo-btn {
+      width: 100%;
+      background: #d97706;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Search + Add Row */
+    .top-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: #fff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 13px;
+      padding: 11px 38px 11px 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .add-inline-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 13px;
+      padding: 0 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(15, 76, 54, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .add-inline-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .tab {
+      flex: 1;
+      background: #fff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #374151;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .tab .count {
+      background: rgba(0, 0, 0, 0.08);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+    }
+
+    .tab.active .count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* Boy Card */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid #e5e7eb;
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .card.present {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .boy-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .followup-tag {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .badges-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .badge {
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .badge-streak {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-rank {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .badge-rank.r10 { background: #dcfce7; color: #166534; }
+    .badge-rank.r20 { background: #dbeafe; color: #1e40af; }
+    .badge-rank.r30 { background: #f3e8ff; color: #6b21a8; }
+    .badge-rank.r40 { background: #fef08a; color: #854d0e; }
+
+    .badge-lifeline {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.72rem;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .attend-btn {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-width: 112px;
+      text-align: center;
+    }
+
+    .attend-btn:active {
+      transform: scale(0.96);
+    }
+
+    .card.present .attend-btn {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .more-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.3rem;
+      width: 34px;
+      height: 38px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .more-btn:active {
+      background: #f3f4f6;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1.5px dashed #d1d5db;
+      cursor: pointer;
+    }
+
+    .empty-state p {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 50;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px 12px 72px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 22px;
+      padding: 20px 18px;
+      max-height: 82vh;
+      overflow-y: auto;
+      animation: slideUp 0.18s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .close-modal {
+      background: #f3f4f6;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .mode-switch {
+      display: flex;
+      background: #f3f4f6;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      border: none;
+      background: none;
+      padding: 8px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #374151;
+    }
+
+    .field input, .field textarea {
+      width: 100%;
+      border: 1.5px solid #d1d5db;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .field input:focus, .field textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .action-item {
+      width: 100%;
+      text-align: right;
+      background: #f9fafb;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .action-item.wa-direct {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .action-item.lifeline {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .action-item.danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .action-item:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      z-index: 100;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <header class="header">
+    <div class="header-top">
+      <div class="title-area">
+        <h1>🕌 أشبال الفجر — مسجد أجياد</h1>
+        <p>تحدي الـ ٤٠ يوماً لصلاة الفجر</p>
+      </div>
+      <button class="icon-btn" onclick="openSettings()" title="الإعدادات والنسخ الاحتياطي">⚙️</button>
+    </div>
+
+    <div class="date-row">
+      <div class="date-pill">
+        <span>📅</span>
+        <span id="dateDisplay"></span>
+      </div>
+      <span class="offline-badge">وضع بدون إنترنت ⚡</span>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stats-info">
+        <div class="sun-circle">☀️</div>
+        <div class="stats-text">
+          <span>حضر اليوم</span>
+          <strong id="todayCounter">٠ / ٠</strong>
+        </div>
+      </div>
+      <button class="whatsapp-btn" onclick="sendWhatsAppReport()">
+        <span>📤</span>
+        <span>إرسال واتساب</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PWA Install Banner -->
+    <div id="installBanner" class="install-banner">
+      <p>📲 ثبّت التطبيق على الشاشة ليعمل بدون نت</p>
+      <button id="installBtn" class="install-now-btn">تثبيت الآن</button>
+    </div>
+
+    <!-- Demo Banner -->
+    <div id="demoBanner" class="demo-banner" style="display:none;">
+      <div class="demo-banner-top">
+        <p>💡 دي أسماء تجريبية لتجربة التطبيق. امسحها بضغطة واحدة وابدأ بإضافة أشبال المسجد:</p>
+        <button class="close-demo" onclick="hideDemoBanner()">✕</button>
+      </div>
+      <button class="clear-demo-btn" onclick="clearAllData(true)">🗑️ مسح الأسماء التجريبية والبدء من الصفر</button>
+    </div>
+
+    <!-- Search & Add Button -->
+    <div class="top-controls">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="ابحث باسم الشبل..." oninput="render()" />
+      </div>
+      <button class="add-inline-btn" onclick="openAddModal()">+ إضافة شبل</button>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-filter="all" onclick="setFilter('all')">
+        <span>الكل</span>
+        <span class="count" id="countAll">٠</span>
+      </button>
+      <button class="tab" data-filter="pending" onclick="setFilter('pending')">
+        <span>لسه محضروش</span>
+        <span class="count" id="countPending">٠</span>
+      </button>
+      <button class="tab" data-filter="followup" onclick="setFilter('followup')">
+        <span>اسأل عنهم 🔔</span>
+        <span class="count" id="countFollowup">٠</span>
+      </button>
+    </div>
+
+    <!-- Boys List -->
+    <div id="boysList" class="list"></div>
+  </main>
+
+  <!-- Add Modal -->
+  <div id="addModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'addModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>إضافة شبل جديد</h2>
+        <button class="close-modal" onclick="closeModal('addModal')">✕</button>
+      </div>
+
+      <div class="mode-switch">
+        <button class="mode-btn active" id="singleModeBtn" onclick="switchAddMode('single')">إضافة شبل واحد</button>
+        <button class="mode-btn" id="bulkModeBtn" onclick="switchAddMode('bulk')">لصق قائمة أسماء</button>
+      </div>
+
+      <div id="singleAddForm">
+        <div class="field">
+          <label>اسم الشبل</label>
+          <input type="text" id="boyNameInput" placeholder="مثال: عمر محمد" />
+        </div>
+        <div class="field">
+          <label>رصيد أيام الحضور السابقة (من الورقة)</label>
+          <input type="number" id="boyStreakInput" value="0" min="0" max="40" />
+          <p class="hint">اتركه ٠ لو لسه هيبدأ النهاردة، أو اكتب عدد الأيام اللي حضرها قبل كده.</p>
+        </div>
+        <button class="btn-primary" onclick="addSingleBoy()">حفظ الشبل ✅</button>
+      </div>
+
+      <div id="bulkAddForm" style="display:none;">
+        <div class="field">
+          <label>اكتب أو الصق الأسماء (كل اسم في سطر)</label>
+          <textarea id="bulkNamesInput" rows="6" placeholder="يوسف أحمد&#10;حمزة محمود - 5&#10;أنس كريم - 3"></textarea>
+          <p class="hint">يمكنك كتابة الاسم فقط، أو كتابة (الاسم - عدد أيامه) لنقل جدول د. صابر دفعة واحدة.</p>
+        </div>
+        <button class="btn-primary" onclick="addBulkBoys()">إضافة القائمة بالكامل ✅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boy Options Modal -->
+  <div id="optionsModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'optionsModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="optionsTitle">خيارات الشبل</h2>
+        <button class="close-modal" onclick="closeModal('optionsModal')">✕</button>
+      </div>
+      <div class="action-list" id="optionsActions"></div>
+    </div>
+  </div>
+
+  <!-- Edit Boy Modal -->
+  <div id="editModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'editModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>تعديل بيانات الشبل</h2>
+        <button class="close-modal" onclick="closeModal('editModal')">✕</button>
+      </div>
+      <div class="field">
+        <label>الاسم</label>
+        <input type="text" id="editNameInput" />
+      </div>
+      <div class="field">
+        <label>عدد أيام الالتزام (Streak)</label>
+        <input type="number" id="editStreakInput" min="0" max="40" />
+      </div>
+      <button class="btn-primary" onclick="saveEditBoy()">حفظ التعديل ✅</button>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div id="settingsModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'settingsModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>الإعدادات ونقل البيانات</h2>
+        <button class="close-modal" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+
+      <div class="action-list">
+        <button class="action-item wa-direct" onclick="sendBackupWhatsApp()">
+          <span>📤 إرسال بيانات الأشبال مباشرة عبر واتساب</span>
+          <span>إرسال</span>
+        </button>
+
+        <button class="action-item" onclick="exportBackup()">
+          <span>📋 نسخ كود بيانات الأشبال احتياطياً</span>
+          <span>نسخ</span>
+        </button>
+
+        <div class="field" style="margin-top:8px;">
+          <label>📥 استيراد بيانات من رسالة واتساب</label>
+          <textarea id="importBox" rows="3" placeholder="الصق كود النسخة الاحتياطية هنا..."></textarea>
+          <button class="btn-primary" onclick="importBackup()">استعادة البيانات</button>
+        </div>
+
+        <hr style="border:none; border-top:1px solid #e5e7eb; margin:6px 0;" />
+
+        <button class="action-item danger" onclick="clearAllData(false)">
+          <span>🗑️ مسح جميع البيانات والبدء من الصفر</span>
+          <span>مسح</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'ashbal_ajyad_v1';
+    let currentFilter = 'all';
+    let selectedBoyId = null;
+    let deferredPrompt = null;
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner').classList.add('show');
+    });
+
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBanner').classList.remove('show');
+    });
+
+    function updateOnlineStatus() {
+      document.body.classList.toggle('is-offline', !navigator.onLine);
+    }
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+    updateOnlineStatus();
+
+    function getLocalDateStr(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function toArabicDigits(num) {
+      return String(num).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    }
+
+    function formatHeaderDate() {
+      const now = new Date();
+      let greg = '';
+      let hijri = '';
+      try {
+        greg = new Intl.DateTimeFormat('ar-EG', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long'
+        }).format(now);
+      } catch (e) {
+        greg = getLocalDateStr(0);
+      }
+      try {
+        hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(now);
+      } catch (e) {
+        hijri = '';
+      }
+      document.getElementById('dateDisplay').textContent = hijri ? `${greg} • ${hijri}` : greg;
+    }
+
+    function getInitialDemoData() {
+      const yesterday = getLocalDateStr(-1);
+      const twoDaysAgo = getLocalDateStr(-2);
+      return {
+        isDemo: true,
+        bannerDismissed: false,
+        boys: [
+          { id: '1', name: 'يوسف', streak: 21, prevStreak: 21, lastPresentDate: yesterday, lifelineUsed: false },
+          { id: '2', name: 'حمزة', streak: 12, prevStreak: 12, lastPresentDate: yesterday, lifelineUsed: false },
+          { id: '3', name: 'أنس', streak: 5, prevStreak: 5, lastPresentDate: yesterday, lifelineUsed: false },
+          { id: '4', name: 'زياد', streak: 0, prevStreak: 7, lastPresentDate: twoDaysAgo, lifelineUsed: false }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const demo = getInitialDemoData();
+          saveState(demo);
+          return demo;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return { isDemo: false, bannerDismissed: true, boys: [] };
+      }
+    }
+
+    function saveState(state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function reconcileStreaks(state) {
+      const today = getLocalDateStr(0);
+      const yesterday = getLocalDateStr(-1);
+      let changed = false;
+
+      state.boys.forEach(boy => {
+        if (boy.lastPresentDate && boy.lastPresentDate !== today && boy.lastPresentDate !== yesterday) {
+          if (boy.streak > 0) {
+            boy.prevStreak = boy.streak;
+            boy.streak = 0;
+            changed = true;
+          }
+        }
+      });
+
+      if (changed) saveState(state);
+      return state;
+    }
+
+    function isPresentToday(boy) {
+      return boy.lastPresentDate === getLocalDateStr(0);
+    }
+
+    function needsFollowUp(boy) {
+      if (isPresentToday(boy)) return false;
+      return boy.streak === 0 && (boy.prevStreak || 0) > 0;
+    }
+
+    function getRankInfo(streak) {
+      if (streak >= 40) return { label: 'بطل الفجر 🏆', cls: 'r40' };
+      if (streak >= 30) return { label: 'حارس الفجر ⚔️', cls: 'r30' };
+      if (streak >= 20) return { label: 'فارس الفجر 🛡️', cls: 'r20' };
+      if (streak >= 10) return { label: 'مُبادر الفجر 🌟', cls: 'r10' };
+      return { label: 'شبل الفجر', cls: '' };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function toggleAttendance(id) {
+      const state = reconcileStreaks(loadState());
+      const boy = state.boys.find(b => b.id === id);
+      if (!boy) return;
+
+      const today = getLocalDateStr(0);
+      const yesterday = getLocalDateStr(-1);
+
+      if (isPresentToday(boy)) {
+        boy.streak = Math.max(0, boy.streak - 1);
+        boy.lastPresentDate = boy.streak > 0 ? yesterday : null;
+        showToast(`تم إلغاء تسجيل ${boy.name}`);
+      } else {
+        boy.streak = (boy.streak || 0) + 1;
+        boy.prevStreak = boy.streak;
+        boy.lastPresentDate = today;
+
+        if (boy.streak === 40) {
+          showToast(`🎉 مبارك! ${boy.name} أتم ٤٠ يوماً (بطل الفجر)`);
+        } else if (boy.streak === 30) {
+          showToast(`⚔️ ${boy.name} وصل لرتبة حارس الفجر (٣٠ يوماً)!`);
+        } else if (boy.streak === 20) {
+          showToast(`🛡️ ${boy.name} وصل لرتبة فارس الفجر (٢٠ يوماً)!`);
+        } else if (boy.streak === 10) {
+          showToast(`🌟 ${boy.name} وصل لرتبة مُبادر الفجر (١٠ أيام)!`);
+        } else {
+          showToast(`✅ تم تسجيل حضور ${boy.name} (${toArabicDigits(boy.streak)} يوم)`);
+        }
+      }
+
+      saveState(state);
+      render();
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.filter === filter);
+      });
+      render();
+    }
+
+    function render() {
+      const state = reconcileStreaks(loadState());
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const demoBanner = document.getElementById('demoBanner');
+      demoBanner.style.display = (state.isDemo && !state.bannerDismissed && state.boys.length > 0) ? 'block' : 'none';
+
+      const total = state.boys.length;
+      const presentCount = state.boys.filter(isPresentToday).length;
+      const pendingCount = total - presentCount;
+      const followupCount = state.boys.filter(needsFollowUp).length;
+
+      document.getElementById('todayCounter').textContent = `${toArabicDigits(presentCount)} / ${toArabicDigits(total)}`;
+      document.getElementById('countAll').textContent = toArabicDigits(total);
+      document.getElementById('countPending').textContent = toArabicDigits(pendingCount);
+      document.getElementById('countFollowup').textContent = toArabicDigits(followupCount);
+
+      let filtered = state.boys.filter(b => b.name.toLowerCase().includes(query));
+
+      if (currentFilter === 'pending') {
+        filtered = filtered.filter(b => !isPresentToday(b));
+      } else if (currentFilter === 'followup') {
+        filtered = filtered.filter(needsFollowUp);
+      }
+
+      filtered.sort((a, b) => {
+        const aPres = isPresentToday(a) ? 1 : 0;
+        const bPres = isPresentToday(b) ? 1 : 0;
+        if (aPres !== bPres) return aPres - bPres;
+        return (b.streak || 0) - (a.streak || 0);
+      });
+
+      const listEl = document.getElementById('boysList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state" onclick="openAddModal()"><p>${total === 0 ? 'لا يوجد أشبال مسجلون بعد.. اضغط هنا أو على "+ إضافة شبل" بالأعلى' : 'لا توجد نتائج مطابقة'}</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(boy => {
+        const present = isPresentToday(boy);
+        const followup = needsFollowUp(boy);
+        const rank = getRankInfo(boy.streak || 0);
+
+        return `
+          <div class="card ${present ? 'present' : ''}">
+            <div class="card-info">
+              <div class="name-row">
+                <span class="boy-name">${escapeHtml(boy.name)}</span>
+                ${followup ? '<span class="followup-tag">اسأل عنه 🔔</span>' : ''}
+              </div>
+              <div class="badges-row">
+                <span class="badge badge-streak">🔥 ${toArabicDigits(boy.streak || 0)} / ٤٠ يوم</span>
+                <span class="badge badge-rank ${rank.cls}">${rank.label}</span>
+                ${boy.lifelineUsed ? '<span class="badge badge-lifeline">🛡️ طوق النجاة</span>' : ''}
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="attend-btn" onclick="toggleAttendance('${boy.id}')">
+                ${present ? 'حضر اليوم ✓' : 'تسجيل حضور'}
+              </button>
+              <button class="more-btn" onclick="openBoyOptions('${boy.id}')" aria-label="خيارات">⋮</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function openAddModal() {
+      document.getElementById('boyNameInput').value = '';
+      document.getElementById('boyStreakInput').value = '0';
+      document.getElementById('bulkNamesInput').value = '';
+      switchAddMode('single');
+      document.getElementById('addModal').classList.add('open');
+      setTimeout(() => document.getElementById('boyNameInput').focus(), 100);
+    }
+
+    function switchAddMode(mode) {
+      document.getElementById('singleModeBtn').classList.toggle('active', mode === 'single');
+      document.getElementById('bulkModeBtn').classList.toggle('active', mode === 'bulk');
+      document.getElementById('singleAddForm').style.display = mode === 'single' ? 'block' : 'none';
+      document.getElementById('bulkAddForm').style.display = mode === 'bulk' ? 'block' : 'none';
+    }
+
+    function addSingleBoy() {
+      const name = document.getElementById('boyNameInput').value.trim();
+      const streak = Math.max(0, Math.min(40, parseInt(document.getElementById('boyStreakInput').value, 10) || 0));
+      if (!name) {
+        showToast('اكتب اسم الشبل أولاً');
+        return;
+      }
+
+      const state = loadState();
+      const yesterday = getLocalDateStr(-1);
+      state.isDemo = false;
+      state.boys.push({
+        id: String(Date.now()) + Math.random().toString(36).slice(2, 6),
+        name,
+        streak,
+        prevStreak: streak,
+        lastPresentDate: streak > 0 ? yesterday : null,
+        lifelineUsed: false
+      });
+
+      saveState(state);
+      closeModal('addModal');
+      render();
+      showToast(`تمت إضافة ${name} ✅`);
+    }
+
+    function addBulkBoys() {
+      const raw = document.getElementById('bulkNamesInput').value;
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) {
+        showToast('اكتب اسماً واحداً على الأقل');
+        return;
+      }
+
+      const state = loadState();
+      const yesterday = getLocalDateStr(-1);
+      state.isDemo = false;
+
+      lines.forEach((line, idx) => {
+        const parts = line.split(/[-–:]/);
+        const name = parts[0].trim();
+        const streak = parts[1] ? Math.max(0, Math.min(40, parseInt(parts[1].trim(), 10) || 0)) : 0;
+        if (name) {
+          state.boys.push({
+            id: String(Date.now() + idx) + Math.random().toString(36).slice(2, 6),
+            name,
+            streak,
+            prevStreak: streak,
+            lastPresentDate: streak > 0 ? yesterday : null,
+            lifelineUsed: false
+          });
+        }
+      });
+
+      saveState(state);
+      closeModal('addModal');
+      render();
+      showToast(`تمت إضافة ${toArabicDigits(lines.length)} أشبال ✅`);
+    }
+
+    function openBoyOptions(id) {
+      const state = loadState();
+      const boy = state.boys.find(b => b.id === id);
+      if (!boy) return;
+      selectedBoyId = id;
+
+      document.getElementById('optionsTitle').textContent = boy.name;
+      const canUseLifeline = !boy.lifelineUsed && ((boy.prevStreak || 0) > boy.streak);
+
+      document.getElementById('optionsActions').innerHTML = `
+        <button class="action-item lifeline" ${canUseLifeline ? '' : 'disabled'} onclick="useLifeline('${boy.id}')">
+          <span>🛡️ طوق النجاة (تعويض غياب يوم)</span>
+          <span>${boy.lifelineUsed ? 'مُستخدم' : (canUseLifeline ? 'تفعيل' : 'غير مطلوب')}</span>
+        </button>
+        <button class="action-item" onclick="openEditBoy('${boy.id}')">
+          <span>✏️ تعديل الاسم أو عدد الأيام</span>
+          <span>تعديل</span>
+        </button>
+        <button class="action-item danger" onclick="deleteBoy('${boy.id}')">
+          <span>🗑️ حذف الشبل من القائمة</span>
+          <span>حذف</span>
+        </button>
+      `;
+
+      document.getElementById('optionsModal').classList.add('open');
+    }
+
+    function useLifeline(id) {
+      const state = loadState();
+      const boy = state.boys.find(b => b.id === id);
+      if (!boy || boy.lifelineUsed) return;
+
+      const yesterday = getLocalDateStr(-1);
+      boy.streak = boy.prevStreak || boy.streak;
+      if (!isPresentToday(boy)) {
+        boy.lastPresentDate = yesterday;
+      }
+      boy.lifelineUsed = true;
+
+      saveState(state);
+      closeModal('optionsModal');
+      render();
+      showToast(`🛡️ تم تفعيل طوق النجاة وعودة رصيد ${boy.name} (${toArabicDigits(boy.streak)} يوم)`);
+    }
+
+    function openEditBoy(id) {
+      closeModal('optionsModal');
+      const state = loadState();
+      const boy = state.boys.find(b => b.id === id);
+      if (!boy) return;
+      selectedBoyId = id;
+      document.getElementById('editNameInput').value = boy.name;
+      document.getElementById('editStreakInput').value = boy.streak || 0;
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function saveEditBoy() {
+      const name = document.getElementById('editNameInput').value.trim();
+      const streak = Math.max(0, Math.min(40, parseInt(document.getElementById('editStreakInput').value, 10) || 0));
+      if (!name) return;
+
+      const state = loadState();
+      const boy = state.boys.find(b => b.id === selectedBoyId);
+      if (boy) {
+        boy.name = name;
+        boy.streak = streak;
+        boy.prevStreak = Math.max(boy.prevStreak || 0, streak);
+        if (streak > 0 && !boy.lastPresentDate) {
+          boy.lastPresentDate = getLocalDateStr(-1);
+        }
+        saveState(state);
+      }
+
+      closeModal('editModal');
+      render();
+      showToast('تم حفظ التعديلات ✅');
+    }
+
+    function deleteBoy(id) {
+      const state = loadState();
+      const boy = state.boys.find(b => b.id === id);
+      if (!boy) return;
+      if (!confirm(`هل تريد حذف "${boy.name}" من القائمة؟`)) return;
+
+      state.boys = state.boys.filter(b => b.id !== id);
+      saveState(state);
+      closeModal('optionsModal');
+      render();
+      showToast(`تم حذف ${boy.name}`);
+    }
+
+    function openSettings() {
+      document.getElementById('importBox').value = '';
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function sendBackupWhatsApp() {
+      const state = loadState();
+      const payload = JSON.stringify(state.boys);
+      openWhatsAppDirect(payload, 'تم نسخ بيانات الأشبال وفتح واتساب 📤');
+    }
+
+    function exportBackup() {
+      const state = loadState();
+      const payload = JSON.stringify(state.boys);
+      copyText(payload, 'تم نسخ بيانات الأشبال! 📋');
+    }
+
+    function importBackup() {
+      const raw = document.getElementById('importBox').value.trim();
+      if (!raw) {
+        showToast('الصق كود البيانات أولاً');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) throw new Error('Invalid');
+        const state = { isDemo: false, bannerDismissed: true, boys: parsed };
+        saveState(state);
+        closeModal('settingsModal');
+        render();
+        showToast(`تمت استعادة ${toArabicDigits(parsed.length)} أشبال بنجاح ✅`);
+      } catch (e) {
+        showToast('الكود غير صحيح، تأكد من نسخه بالكامل');
+      }
+    }
+
+    function hideDemoBanner() {
+      const state = loadState();
+      state.bannerDismissed = true;
+      saveState(state);
+      render();
+    }
+
+    function clearAllData(skipConfirm) {
+      if (!skipConfirm && !confirm('هل أنت متأكد من مسح جميع الأسماء والبدء من الصفر؟')) return;
+      const fresh = { isDemo: false, bannerDismissed: true, boys: [] };
+      saveState(fresh);
+      closeModal('settingsModal');
+      render();
+      showToast('تم تصفير القائمة بنجاح ✨');
+    }
+
+    // Direct WhatsApp Report
+    function sendWhatsAppReport() {
+      const state = reconcileStreaks(loadState());
+      const present = state.boys
+        .filter(isPresentToday)
+        .sort((a, b) => (b.streak || 0) - (a.streak || 0));
+
+      const dateText = document.getElementById('dateDisplay').textContent;
+
+      if (present.length === 0) {
+        showToast('سجّل حضور الأشبال أولاً لإنشاء التقرير');
+        return;
+      }
+
+      let msg = `🕌 *أشبال الفجر — مسجد أجياد*\n`;
+      msg += `📅 ${dateText}\n`;
+      msg += `☀️ *أبطال صلاة الفجر اليوم (${toArabicDigits(present.length)}):*\n\n`;
+
+      present.forEach((b, i) => {
+        const rank = getRankInfo(b.streak);
+        msg += `${toArabicDigits(i + 1)}. *${b.name}* — 🔥 ${toArabicDigits(b.streak)} / ٤٠ يوم (${rank.label})\n`;
+      });
+
+      msg += `\nبارك الله فيهم وفي أهاليهم، وجعلهم من عُمّار المساجد 🤲✨`;
+      openWhatsAppDirect(msg, 'جاري فتح واتساب لإرسال التقرير... 📤');
+    }
+
+    function openWhatsAppDirect(text, toastMsg) {
+      // Silently copy as backup
+      copyTextSilent(text);
+      showToast(toastMsg);
+
+      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+      const win = window.open(waUrl, '_blank');
+      if (!win) {
+        window.location.href = waUrl;
+      }
+    }
+
+    function copyTextSilent(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopySilent(text));
+      } else {
+        fallbackCopySilent(text);
+      }
+    }
+
+    function fallbackCopySilent(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('تعذر النسخ التلقائي');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    formatHeaderDate();
+    render();
+  </script>
+</body>
+</html>
